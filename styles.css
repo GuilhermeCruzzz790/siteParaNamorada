@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --cor-primaria: #E8789A;
+  --cor-fundo: #FFF5F7;
+  --cor-texto: #5C2A3A;
+  --cor-acento: #B3123C;
+  --cor-branco: #FFFFFF;
+  --sombra-rosa: 0 12px 30px rgba(232, 120, 154, 0.25);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: var(--cor-texto);
+  background: radial-gradient(circle at top, #FFFFFF 0%, var(--cor-fundo) 55%, #FBE3EA 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+main {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  justify-content: center;
+  animation: surgir 0.8s ease-out both;
+}
+
+#forms {
+  width: 100%;
+}
+
+/* Cartão central, em forma de carta */
+#form-entrada {
+  background: var(--cor-branco);
+  border: 1px solid rgba(232, 120, 154, 0.35);
+  border-radius: 20px;
+  box-shadow: var(--sombra-rosa);
+  padding: 48px 40px 40px;
+  text-align: center;
+  position: relative;
+}
+
+/* Coração decorativo no topo do cartão */
+#form-entrada::before {
+  content: "♥";
+  display: block;
+  font-size: 2rem;
+  color: var(--cor-primaria);
+  margin-bottom: 8px;
+}
+
+/* Remove as quebras de linha do HTML para controlar o espaçamento via CSS */
+#form-entrada br {
+  display: none;
+}
+
+label {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cor-texto);
+  margin-bottom: 24px;
+}
+
+input[type="text"] {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+input[type="text"]::placeholder {
+  color: rgba(92, 42, 58, 0.45);
+}
+
+input[type="text"]:focus {
+  background: var(--cor-branco);
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 4px rgba(232, 120, 154, 0.2);
+}
+
+/* Campo com erro de validação */
+input[type="text"]:invalid:not(:placeholder-shown) {
+  border-color: var(--cor-acento);
+}
+
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px 24px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--cor-branco);
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-acento));
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(179, 18, 60, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(179, 18, 60, 0.35);
+  filter: brightness(1.05);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+button[type="submit"]:focus-visible {
+  outline: 3px solid rgba(232, 120, 154, 0.5);
+  outline-offset: 3px;
+}
+
+/* Mensagem de erro (preenchida pelo script.js) */
+#erro {
+  min-height: 1.2em;
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+  color: var(--cor-acento);
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+
+  #form-entrada {
+    padding: 36px 24px 28px;
+    border-radius: 16px;
+  }
+
+  label {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  button[type="submit"],
+  input[type="text"] {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* Tela de loading */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: radial-gradient(circle, #FFFFFF 0%, var(--cor-fundo) 60%, #FBE3EA 100%);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--cor-texto);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#loading.visivel {
+  opacity: 1;
+}
+
+.coracao-pulsando {
+  font-size: 3rem;
+  color: var(--cor-primaria);
+  animation: pulsar 1.2s ease-in-out infinite;
+}
+
+/* Formulário some suavemente ao acertar o nome */
+#form-entrada.saindo {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+@keyframes pulsar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
