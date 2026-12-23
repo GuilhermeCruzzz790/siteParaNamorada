@@ -1,3 +1,42 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.navegacao {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(232, 120, 154, 0.3);
+}
+
+.navegacao a {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--cor-acento);
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navegacao a:hover,
+.navegacao a:focus-visible {
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+  outline: none;
+}
+
+/* Evita que o título da seção fique escondido embaixo da barra */
+section {
+  scroll-margin-top: 80px;
+}
+
 :root {
   --cor-primaria: #E8789A;
   --cor-fundo: #FFF5F7;
@@ -117,7 +156,7 @@ h2 {
 }
 
 /* Carta */
-.carta {
+.carta-fotos {
   margin-top: 64px;
 }
 
@@ -171,3 +210,4 @@ h2 {
     animation: none;
   }
 }
+
