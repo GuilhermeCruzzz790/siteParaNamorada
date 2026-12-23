@@ -15,6 +15,12 @@
         <a href="#carta">Carta</a>
     </nav>
 
+    <div class="convite-musica">
+        <p>Antes de começar, que tal uma música?</p>
+        <button id="botao-musica" class="botao-musica" aria-pressed="false">♪ Tocar música</button>
+        <audio id="musica" src="msc/Harry-Styles-Sign-Of-The-Times-instrumentalfx.mp3" loop preload="auto"></audio>
+    </div>
+
   <main>
     <header class="cabecalho">
       <h1>Nossa história</h1>
@@ -30,32 +36,59 @@
     <section class="galeria" id="momentos">
       <h2>Nossos momentos</h2>
       <div class="grade">
-        <figure><img src="img/foto1.png" alt="Foto 1"><figcaption>Legenda</figcaption></figure>
-        <figure><img src="img/foto2.png" alt="Foto 2"><figcaption>Legenda</figcaption></figure>
-        <figure><img src="img/foto3.png" alt="Foto 3"><figcaption>Legenda</figcaption></figure>
-        <figure><img src="img/foto4.png" alt="Foto 4"><figcaption>Legenda</figcaption></figure>
-        <figure><img src="img/foto5.png" alt="Foto 5"><figcaption>Legenda</figcaption></figure>
-        <figure><img src="img/foto6.png" alt="Foto 6"><figcaption>Legenda</figcaption></figure>
-        <figure><img src="img/foto7.png" alt="Foto 7"><figcaption>Legenda</figcaption></figure>
-        <figure><img src="img/foto8.png" alt="Foto 8"><figcaption>Legenda</figcaption></figure>
-        <figure><img src="img/foto9.png" alt="Foto 9"><figcaption>Legenda</figcaption></figure>
+        <figure><img src="img/foto1.png" alt="Foto 1"></figure>
+        <figure><img src="img/foto2.png" alt="Foto 2"><figcaption>Sempre com muito amor...</figcaption></figure>
+        <figure><img src="img/foto3.png" alt="Foto 3"></figure>
+        <figure><img src="img/foto4.png" alt="Foto 4"></figure>
+        <figure><img src="img/foto5.png" alt="Foto 5"><figcaption>Sempre com muita comida...</figcaption></figure>
+        <figure><img src="img/foto6.png" alt="Foto 6"></figure>
+        <figure><img src="img/foto7.png" alt="Foto 7"></figure>
+        <figure><img src="img/foto8.png" alt="Foto 8"><figcaption>Sempre com muita besteira...</figcaption></figure>
+        <figure><img src="img/foto9.png" alt="Foto 9"></figure>
       </div>
     </section>
 
-    <section class="carta-fotos" id="carta">
-      <h2>Para você</h2>
-      <div class="conteudo">
-        <p>Escreva aqui a sua mensagem.</p>
-      </div>
-    </section>
+   <div class="conteudo">
+    <button class="capa" id="capa">
+        <span class="selo">♥</span>
+        <span>Toque para abrir</span>
+    </button>
+  <div class="texto">
+    <p>Cartinha</p>
+  </div>
+</div>
+
   </main>
 
-  <script>
-    const inicio = Date.UTC(2024, 5, 15); // 15 de junho de 2024 (mês começa em 0)
-    const agora = new Date();
-    const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate());
-    const dias = Math.floor((hoje - inicio) / 86400000);
-    document.getElementById("dias").textContent = dias.toLocaleString("pt-BR");
-  </script>
+<script>
+const inicio = Date.UTC(2024, 5, 15); // 15 de junho de 2024 (mês começa em 0)
+const agora = new Date();
+const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate());
+const dias = Math.floor((hoje - inicio) / 86400000);
+document.getElementById("dias").textContent = dias.toLocaleString("pt-BR");
+
+const musica = document.getElementById("musica");
+const botaoMusica = document.getElementById("botao-musica");
+
+botaoMusica.addEventListener("click", () => {
+    if (musica.paused) {
+        musica.play();
+         botaoMusica.textContent = "♪ Pausar";
+        botaoMusica.setAttribute("aria-pressed", "true");
+    } else {
+        musica.pause();
+         botaoMusica.textContent = "♪ Tocar música";
+        botaoMusica.setAttribute("aria-pressed", "false");
+    }
+});
+
+const conteudoCarta = document.querySelector(".conteudo");
+const capa = document.getElementById("capa");
+
+capa.addEventListener("click", () => {
+  conteudoCarta.classList.add("aberta");
+  capa.disabled = true;
+});
+</script>
 </body>
 </html>
