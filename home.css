@@ -308,3 +308,33 @@ h2 {
     display: none;
   }
 }
+
+/* Rodapé */
+.rodape {
+  margin-top: 64px;
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--cor-branco);
+  border-top: 3px solid var(--cor-primaria);
+}
+
+.rodape p {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--cor-acento);
+}
+
+.rodape .rodape-data {
+  margin-top: 8px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+  opacity: 0.75;
+}
+
+@media (max-width: 480px) {
+  .rodape {
+    padding: 24px 16px;
+  }
+}
