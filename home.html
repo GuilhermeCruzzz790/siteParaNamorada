@@ -1,14 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site pro meu amor!</title>
-    <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nossa história</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-    Parabéns!!
+  <main>
+    <header class="cabecalho">
+      <h1>Nossa história</h1>
+      <p class="subtitulo">Cada dia ao seu lado conta</p>
+    </header>
+
+    <section class="contador" aria-live="polite">
+      <p>Estamos juntos há</p>
+      <p class="numero"><span id="dias">0</span></p>
+      <p>dias ♥</p>
+    </section>
+
+    <section class="galeria">
+      <h2>Nossos momentos</h2>
+      <div class="grade">
+        <figure><img src="fotos/foto1.jpg" alt="Foto 1"><figcaption>Legenda</figcaption></figure>
+        <figure><img src="fotos/foto2.jpg" alt="Foto 2"><figcaption>Legenda</figcaption></figure>
+        <figure><img src="fotos/foto3.jpg" alt="Foto 3"><figcaption>Legenda</figcaption></figure>
+        <figure><img src="fotos/foto4.jpg" alt="Foto 4"><figcaption>Legenda</figcaption></figure>
+        <figure><img src="fotos/foto5.jpg" alt="Foto 5"><figcaption>Legenda</figcaption></figure>
+        <figure><img src="fotos/foto6.jpg" alt="Foto 6"><figcaption>Legenda</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="carta">
+      <h2>Para você</h2>
+      <div class="conteudo">
+        <p>Escreva aqui a sua mensagem.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const inicio = Date.UTC(2024, 5, 15); // 15 de junho de 2024 (mês começa em 0)
+    const agora = new Date();
+    const hoje = Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    const dias = Math.floor((hoje - inicio) / 86400000);
+    document.getElementById("dias").textContent = dias.toLocaleString("pt-BR");
+  </script>
 </body>
 </html>
