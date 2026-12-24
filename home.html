@@ -34,17 +34,17 @@
     </section>
 
     <section class="galeria" id="momentos">
-      <h2>Nossos momentos</h2>
+      <h2>Nossos principais momentos</h2>
       <div class="grade">
-        <figure><img src="img/foto1.png" alt="Foto 1"></figure>
-        <figure><img src="img/foto2.png" alt="Foto 2"><figcaption>Sempre com muito amor...</figcaption></figure>
-        <figure><img src="img/foto3.png" alt="Foto 3"></figure>
-        <figure><img src="img/foto4.png" alt="Foto 4"></figure>
-        <figure><img src="img/foto5.png" alt="Foto 5"><figcaption>Sempre com muita comida...</figcaption></figure>
-        <figure><img src="img/foto6.png" alt="Foto 6"></figure>
-        <figure><img src="img/foto7.png" alt="Foto 7"></figure>
-        <figure><img src="img/foto8.png" alt="Foto 8"><figcaption>Sempre com muita besteira...</figcaption></figure>
-        <figure><img src="img/foto9.png" alt="Foto 9"></figure>
+        <figure><img src="img/foto1.png" alt="Foto 1"><figcaption>Aqui tudo começou <br> 15/07/2024</figcaption></figure>
+        <figure><img src="img/foto2.png" alt="Foto 2"><figcaption>Primeira viagem juntos </figcaption></figure>
+        <figure><img src="img/foto3.png" alt="Foto 3"><figcaption>Oficializando nosso amor <br> 15/09/2024</figcaption></figure>
+        <figure><img src="img/foto4.png" alt="Foto 4"><figcaption>Viajando dnv <br> (vou sempre amar essa fotinha)</figcaption></figure>
+        <figure><img src="img/foto5.png" alt="Foto 5"><figcaption>Primeiro Natal juntos <br> 25/12/2024</figcaption></figure>
+        <figure><img src="img/foto6.png" alt="Foto 6"><figcaption>Primeiro ano novo juntos <br> 01/01/2025</figcaption></figure>
+        <figure><img src="img/foto7.png" alt="Foto 7"><figcaption>Cruzeirão <br> Uma das melhores viagens</figcaption></figure>
+        <figure><img src="img/foto8.png" alt="Foto 8"><figcaption>Tudo pra ver esse sorrisão lindo <br> (Mesmo que depois fique brava com as gracinhas)</figcaption></figure>
+        <figure><img src="img/foto9.png" alt="Foto 9"><figcaption>Sempre se doando pro melhor do EJC <br> 25/05/2025</figcaption></figure>
       </div>
     </section>
     </main>
@@ -64,6 +64,21 @@
     </p>
     </div>
 </div>
+
+<section class="cupons" id="cupons">
+  <h2>Cupons de amor</h2>
+  <div class="grade-cupons">
+    <button class="botao-musica" data-cupom="Um dia de carinho">Um dia de carinho</button>
+    <button class="botao-musica" data-cupom="Um jantar pago por mim">Um vale jantar</button>
+    <button class="botao-musica" data-cupom="Um dia sem decidir nada">Um dia sem decidir nada</button>
+    <button class="botao-musica" data-cupom="Um dia de piscina">Um dia de piscina</button>
+    <button class="botao-musica" data-cupom="Um dia de suas vontades (dia comum)">Um dia de suas vontades <br> (dia comum)</button>
+    <button class="botao-musica" data-cupom="Um dia pra dormir sem preocupações">Um dia pra dormir sem preocupações</button>
+    <button class="botao-musica" data-cupom="Um dia de carinho">Um vale sorvete</button>
+    <button class="botao-musica" data-cupom="Um jantar pago por mim">Um dia de série ou filme</button>
+    <button class="botao-musica" data-cupom="Um dia sem decidir nada">Um vale buquê</button>
+  </div>
+</section>
 
 <footer class="rodape">
   <p>Feito com muito amor para você</p>
@@ -98,6 +113,16 @@ const capa = document.getElementById("capa");
 capa.addEventListener("click", () => {
   conteudoCarta.classList.add("aberta");
   capa.disabled = true;
+});
+
+const NUMERO_WHATSAPP = "5511947171456";
+
+document.querySelectorAll("[data-cupom]").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    const mensagem = `Resgatei '${botao.dataset.cupom}' cupom, quero pra agora!`;
+    const link = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+    window.open(link, "_blank");
+  });
 });
 </script>
 </body>
