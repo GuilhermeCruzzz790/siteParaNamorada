@@ -119,7 +119,7 @@ const NUMERO_WHATSAPP = "5511947171456";
 
 document.querySelectorAll("[data-cupom]").forEach((botao) => {
   botao.addEventListener("click", () => {
-    const mensagem = `Resgatei '${botao.dataset.cupom}' cupom, quero pra agora!`;
+    const mensagem = `Resgatei o cupom '${botao.dataset.cupom}', quero pra agora!`;
     const link = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
     window.open(link, "_blank");
   });
