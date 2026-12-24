@@ -29,7 +29,7 @@ function mostrarTelaLoading() {
   overlay.setAttribute("role", "status");
   overlay.innerHTML = `
     <div class="coracao-pulsando">♥</div>
-    <p>Preparando algo especial...</p>
+    <p>Conferindo se é você mesmo...</p>
   `;
   document.body.appendChild(overlay);
   requestAnimationFrame(() => overlay.classList.add("visivel"));
